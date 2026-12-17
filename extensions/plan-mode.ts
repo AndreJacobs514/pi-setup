@@ -51,17 +51,11 @@ export default function planModeExtension(pi: ExtensionAPI): void {
 
 	function updateStatus(ctx: ExtensionContext): void {
 		if (phase === "planning") {
-			ctx.ui.setStatus("permissions", ctx.ui.theme.fg("warning", "⏸ plan"));
-		} else if (phase === "implementation") {
-			if (permissionMode === "autopilot") {
-				ctx.ui.setStatus("permissions", ctx.ui.theme.fg("success", "⚡ autopilot"));
-			} else {
-				ctx.ui.setStatus("permissions", ctx.ui.theme.fg("accent", "✓ manual approvals"));
-			}
+			ctx.ui.setStatus("permissions", ctx.ui.theme.fg("warning", "plan"));
 		} else if (permissionMode === "autopilot") {
-			ctx.ui.setStatus("permissions", ctx.ui.theme.fg("success", "⚡ autopilot"));
+			ctx.ui.setStatus("permissions", ctx.ui.theme.fg("success", "autopilot"));
 		} else {
-			ctx.ui.setStatus("permissions", ctx.ui.theme.fg("muted", "✓ manual approvals"));
+			ctx.ui.setStatus("permissions", ctx.ui.theme.fg("accent", "manual"));
 		}
 	}
 

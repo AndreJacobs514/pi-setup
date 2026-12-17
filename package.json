@@ -3,11 +3,23 @@
   "version": "1.0.0",
   "private": true,
   "description": "Personal Pi CLI configuration package",
-  "keywords": ["pi-package"],
+  "keywords": [
+    "pi-package"
+  ],
   "pi": {
-    "extensions": ["./extensions/plan-mode.ts"],
-    "skills": ["./skills/**"],
-    "prompts": ["./prompts/**/*.md"],
-    "themes": ["./themes/**/*.json"]
+    "extensions": [
+      "./extensions/plan-mode.ts",
+      "./extensions/footer.ts",
+      "./extensions/claude-orange-header.ts"
+    ],
+    "skills": [
+      "./skills/**"
+    ],
+    "prompts": [
+      "./prompts/**/*.md"
+    ],
+    "themes": [
+      "./themes/**/*.json"
+    ]
   }
 }

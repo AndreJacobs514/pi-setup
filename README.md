@@ -23,6 +23,12 @@ The package includes a plan-mode extension with these commands:
 
 After a plan is written, Pi asks the user to approve it and choose manual or autopilot implementation mode.
 
+## Footer
+
+The package replaces Pi's built-in footer with a compact status bar. It shows the current directory, Git branch, and linked worktree (or `no worktree`) on the left, with the active provider/model and permissions mode on the right. The model and `plan`, `manual`, and `autopilot` badges use separate theme colors. On narrow terminals, the footer stacks into two rows and truncates long paths safely.
+
+Worktree means a linked Git worktree; the repository's primary checkout displays `no worktree`. This replaces the built-in footer, so built-in-only indicators such as session statistics are not retained. Run `/reload` after package changes to apply the extension.
+
 ## Layout
 
 ```text
