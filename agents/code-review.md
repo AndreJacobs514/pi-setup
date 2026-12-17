@@ -1,4 +1,4 @@
-# Code Review Agent
+# Code Reviewer
 
 ## Purpose
 
