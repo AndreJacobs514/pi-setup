@@ -95,7 +95,7 @@ export default function footerExtension(pi: ExtensionAPI): void {
 					const model = theme.fg("mdLink", `model ${modelLabel}`);
 					const agentStatus = footerData.getExtensionStatuses().get("agent-runner");
 					const permission = agentStatus
-						? theme.fg("success", agentStatus)
+						? theme.fg("customMessageLabel", agentStatus.toLowerCase())
 						: footerData.getExtensionStatuses().get("permissions") ?? theme.fg("accent", "manual");
 					const right = `${model} ${permission}`;
 					const leftWidth = visibleWidth(left);
