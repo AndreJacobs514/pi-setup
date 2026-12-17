@@ -9,6 +9,7 @@
   "pi": {
     "extensions": [
       "./extensions/plan-mode.ts",
+      "./extensions/agent-runner.ts",
       "./extensions/footer.ts",
       "./extensions/claude-orange-header.ts"
     ],

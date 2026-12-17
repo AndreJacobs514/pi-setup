@@ -93,8 +93,10 @@ export default function footerExtension(pi: ExtensionAPI): void {
 					const leftFixed = ` · ${branchLabel} · ${worktreeLabel}`;
 					const left = theme.fg("text", directory) + theme.fg("dim", ` · ${branchLabel} · ${worktreeLabel}`);
 					const model = theme.fg("mdLink", `model ${modelLabel}`);
-					const permission = footerData.getExtensionStatuses().get("permissions")
-						?? theme.fg("accent", "manual");
+					const agentStatus = footerData.getExtensionStatuses().get("agent-runner");
+					const permission = agentStatus
+						? theme.fg("success", agentStatus)
+						: footerData.getExtensionStatuses().get("permissions") ?? theme.fg("accent", "manual");
 					const right = `${model} ${permission}`;
 					const leftWidth = visibleWidth(left);
 					const rightWidth = visibleWidth(right);
@@ -110,12 +112,12 @@ export default function footerExtension(pi: ExtensionAPI): void {
 					const directoryWidth = Math.max(1, safeWidth - fixedWidth);
 					const compactLeft = truncateToWidth(theme.fg("text", directory), directoryWidth)
 						+ theme.fg("dim", leftFixed);
-					const permissionWidth = visibleWidth(permission);
-					const modelWidth = Math.max(0, safeWidth - permissionWidth - 1);
+					const badgeWidth = visibleWidth(permission);
+					const modelWidth = Math.max(0, safeWidth - badgeWidth - 1);
 					const compactModel = truncateToWidth(model, modelWidth);
 					const compactRight = modelWidth > 0
 						? `${compactModel} ${permission}`
-						: truncateToWidth(permission, safeWidth);
+						: truncateToWidth(permission || model, safeWidth);
 					const rightPadding = " ".repeat(Math.max(0, safeWidth - visibleWidth(compactRight)));
 					return [
 						truncateToWidth(compactLeft, safeWidth),

@@ -1,7 +1,7 @@
 # Agents
 
-This directory is reserved for custom subagent definitions used by Pi extensions.
+This directory contains Markdown agent definitions for the package's `/agent` extension.
 
-Pi does not have a built-in global `agents/` directory or a built-in agent-definition loader. A subagent extension may interpret files in this directory, or you may replace this layout with an extension's documented format.
+Pi does not have a built-in agent-definition loader. The package extension discovers Markdown files here and in the current project's `agents/` directory. Selecting a definition applies its instructions to subsequent prompts in the current Pi session; the main agent's active tools and permissions remain in effect.
 
-Do not assume Markdown files here are discovered automatically.
+`code-review.md` is the package's code-review agent definition.

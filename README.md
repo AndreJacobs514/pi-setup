@@ -23,9 +23,13 @@ The package includes a plan-mode extension with these commands:
 
 After a plan is written, Pi asks the user to approve it and choose manual or autopilot implementation mode.
 
+## Agent runner
+
+Use `/agent` to search and select a Markdown agent definition from the package or the current project's `agents/` directory. Subsequent prompts in the current Pi session use that agent's instructions and retain the current tools and permission mode. Choose **Main agent** in the selector, or run `/agent clear`, to switch back. Run `/reload` after package changes.
+
 ## Footer
 
-The package replaces Pi's built-in footer with a compact status bar. It shows the current directory, Git branch, and linked worktree (or `no worktree`) on the left, with the active provider/model and permissions mode on the right. The model and `plan`, `manual`, and `autopilot` badges use separate theme colors. On narrow terminals, the footer stacks into two rows and truncates long paths safely.
+The package replaces Pi's built-in footer with a compact status bar. It shows the current directory, Git branch, and linked worktree (or `no worktree`) on the left, with the active provider/model and permissions mode on the right. When an agent is selected, its name replaces the `manual` or `autopilot` label. The model and `plan`, `manual`, `autopilot`, and agent labels use separate theme colors. On narrow terminals, the footer stacks into two rows and truncates long paths safely.
 
 Worktree means a linked Git worktree; the repository's primary checkout displays `no worktree`. This replaces the built-in footer, so built-in-only indicators such as session statistics are not retained. Run `/reload` after package changes to apply the extension.
 
@@ -39,7 +43,7 @@ pi-setup/
 ├── skills/            # Agent Skills; each skill has a SKILL.md
 ├── prompts/           # Markdown prompt templates (/commands)
 ├── themes/            # JSON themes
-└── agents/            # Optional custom subagent definitions (extension-defined)
+└── agents/            # Markdown agent-role definitions used by /agent
 ```
 
 Pi's built-in global locations are `~/.pi/agent/extensions/`, `~/.pi/agent/skills/`, `~/.pi/agent/prompts/`, and `~/.pi/agent/AGENTS.md`. Installing this repository as a package exposes its resources from here instead of requiring direct symlinks or copies.
@@ -66,4 +70,4 @@ Instructions for Pi.
 
 ## Notes
 
-Pi does not currently define a built-in `~/.pi/agent/agents/` resource directory or an agents manifest. The `agents/` directory here is intentionally reserved for subagent definitions consumed by a custom extension, such as a subagent package. If you only need persistent instructions, use `AGENTS.md`.
+Pi does not currently define a built-in agents resource directory or manifest. This package's `/agent` extension discovers Markdown definitions from its `agents/` directory and the current project's `agents/` directory. These definitions switch the role/instructions used in the current session; they do not start an isolated worker. If you only need persistent repository instructions, use `AGENTS.md`.
